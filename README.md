@@ -20,7 +20,6 @@
 <p align="justify"><b>Northstar Distribution Ltd</b> is a wholesale distributor with 220 employees, a head office and three branches in Lagos, Ibadan and Abuja. It buys goods in bulk from manufacturers and supplies them to supermarkets and retail shops.</p>
 <p align="justify">Northstar ran its finances on an old desktop system and spreadsheets. Each branch sent its figures to head office, where the finance team re-entered them by hand and checked every bank statement line by line. Producing the monthly management report took <b>five working days</b>, so managers got their numbers late, and manual copying led to errors.</p>
 <p align="justify">Northstar subscribed to <b>LedgerFlow</b>, a cloud accounting platform, to bring all its branches into one system, automate bank checks, and cut the monthly report from <b>five working days to two</b>.</p>
-<h2>Bought, but not ready</h2>
 
 <h2>The Situation at Handover</h2>
 
@@ -28,8 +27,7 @@
 
 <h2>Defining Success</h2>
 
-<p align="justify">In the first week, I met with Daniel Mensah, the Chief Financial Officer, and Tunde Bello, the Finance Lead, to agree what success would look like. We defined it as a business result, not system activity: <b>close the first month in LedgerFlow, with every bank account checked, and produce the management report in two working days.</b> This was recorded in a Customer Success Plan, signed by the CFO on Day 5, with four goals: faster reports, all branches in one system, automatic bank checks, and a team confident using the platform. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
-<p align="justify">We wrote this into a Customer Success Plan that Daniel signed on Day 5, alongside four goals: faster reports, every branch in one system, bank checks done by the system, and a team confident using it. A roadmap set out every deliverable, who owned it and when it was due, and the kickoff deck walked the whole team through it. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
+<p align="justify">In the first week, I met with Daniel Mensah, the Chief Financial Officer and Tunde Bello, the Finance Lead, to agree what success would look like. We defined it as a business result, not system activity: <b>close the first month in LedgerFlow, with every bank account checked, and produce the management report in two working days.</b> This was recorded in a Customer Success Plan, signed by the CFO on Day 5, with four goals: faster reports, all branches in one system, automatic bank checks, and a team confident using the platform. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
 
 <h2>Six checkpoints, like moving house</h2>
 
