@@ -29,20 +29,13 @@
 
 <p align="justify">In the first week, I met with Daniel Mensah, the Chief Financial Officer and Tunde Bello, the Finance Lead, to agree what success would look like. We defined it as a business result, not system activity: <b>close the first month in LedgerFlow, with every bank account checked, and produce the management report in two working days.</b> This was recorded in a Customer Success Plan, signed by the CFO on Day 5, with four goals: faster reports, all branches in one system, automatic bank checks, and a team confident using the platform. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
 
-<h2>Six checkpoints, like moving house</h2>
+<h2>The Onboarding Plan</h2>
 
-<p align="justify">I planned the six weeks the way a family plans a house move: you don't throw everything in a van and hope. You stop at key moments and make sure you're ready before going further. The six checkpoints were: agree the goal (Day 5), agree where every amount of money goes (Day 10), check the old records (Day 24), test before switching over (Day 32), run a full month in the new system (Day 40) and sign off (Day 42). Each checkpoint ended with Northstar saying <i>yes</i>, and nothing moved on without it.</p>
+<p align="justify">I built a six-week onboarding plan with six checkpoints, each requiring Northstar's approval before work moved to the next stage: agree the goals, approve the account structure, validate the migrated records, test and approve go-live, complete the first month-end close in LedgerFlow, and sign off the onboarding. Progress was managed through an onboarding tracker, where every task had an owner and a due date, and any task at risk was flagged before it became late.</p>
 
-<p align="justify">To keep everyone honest, I ran an onboarding tracker in which every task had an owner and a due day, and anything at risk turned amber <b>before</b> it became late.</p>
+<h2>Data Migration</h2>
 
-<h2>Moving the old records, with proof</h2>
-
-<p align="justify">Tunde's biggest fear was simple: <i>"We cannot afford mistakes in our financial data."</i> So I built this part of the work around proof rather than trust.</p>
-
-<p align="justify">First, we agreed where every amount of money would go: a list of 21 labelled places, such as Sales, Rent and Salaries, with every amount tagged to its branch. Then we did a <b>practice move</b> with a copy of the data. It caught three small errors (a missing line, two swapped digits and an invoice loaded twice), all fixed before they could matter. The real move was then checked total by total against the old system: <b>24 of 25 matched exactly</b>, and the last was a ₦75,000 cheque the bank simply hadn't cashed yet. Tunde signed off on Day 24.</p>
-
-<p align="justify">The <a href="Northstar_Data_Migration_Explained.pdf">data migration slides</a> walk through it step by step.</p>
-
+<p align="justify">Accuracy was the Finance Lead's main concern, so the data migration was designed around verification rather than trust. We first agreed a structure of 21 accounts, such as Sales, Rent and Salaries, with every amount tagged to its branch. A practice migration using a copy of the data identified three small errors, which were corrected before the final migration. The final migration was then checked against the old system across 25 control totals: 24 matched exactly, and the remaining difference was explained by a ₦75,000 cheque the bank had not yet cleared. The Finance Lead then approved the migrated data. The full process is explained in the <a href="Northstar_Data_Migration_Explained.pdf">data migration slides</a>.</p>
 <h2>Letting the banks do the checking</h2>
 
 <p align="justify">Ticking bank statements by hand was one of the slowest parts of Northstar's month. We connected all four bank accounts to LedgerFlow, so every payment now arrives by itself each day, and set up simple matching rules to tick most of them off automatically. All four were live by <b>Day 18</b>, two days before the deadline, and in the first month <b>77% of bank lines matched without anyone touching them</b>.</p>
