@@ -1,5 +1,5 @@
 # Northstar-Ledgerflow-Onboarding
-<p align="center"><img src="warehouse.png" width="100%" alt="A busy distribution warehouse with pallets, a forklift and staff checking stock"/></p>
+<p align="center"><img src="warehouse.png" width="50%" alt="A busy distribution warehouse with pallets, a forklift and staff checking stock"/></p>
 
 <h1>From Signed Contract to First Value in 40 Days</h1>
 
