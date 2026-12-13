@@ -5,11 +5,6 @@
 <p align="center"><b>Kasham Bature</b> · Customer Success Manager</p>
 <p align="center"><img src="warehouse.png" width="75%" alt="A busy distribution warehouse with pallets, a forklift and staff checking stock"/></p>
 
-<h1>From Signed Contract to First Value in 40 Days</h1>
-
-<h3>A customer onboarding case study · Northstar Distribution × LedgerFlow</h3>
-
-<p><b>Kasham Bature</b>, Customer Success Manager</p>
 
 <p align="justify"><i>How I took a new customer from "we've bought it but nothing works yet" to closing their first month in the new system on the planned day, cutting their monthly report from <b>5 working days to 2</b>.</i></p>
 
