@@ -36,18 +36,13 @@
 <h2>Data Migration</h2>
 
 <p align="justify">Accuracy was the Finance Lead's main concern, so the data migration was designed around verification rather than trust. We first agreed a structure of 21 accounts, such as Sales, Rent and Salaries, with every amount tagged to its branch. A practice migration using a copy of the data identified three small errors, which were corrected before the final migration. The final migration was then checked against the old system across 25 control totals: 24 matched exactly, and the remaining difference was explained by a ₦75,000 cheque the bank had not yet cleared. The Finance Lead then approved the migrated data. The full process is explained in the <a href="Northstar_Data_Migration_Explained.pdf">data migration slides</a>.</p>
-<h2>Letting the banks do the checking</h2>
+<h2>Bank Connections and Reconciliation</h2>
 
-<p align="justify">Ticking bank statements by hand was one of the slowest parts of Northstar's month. We connected all four bank accounts to LedgerFlow, so every payment now arrives by itself each day, and set up simple matching rules to tick most of them off automatically. All four were live by <b>Day 18</b>, two days before the deadline, and in the first month <b>77% of bank lines matched without anyone touching them</b>.</p>
+<p align="justify">LedgerFlow was connected to Northstar's four bank accounts, so every transaction now flows into the system automatically. Each payment is matched to the customer invoice or supplier bill recorded by the branches, and matching rules reconcile routine transactions such as customer payments, supplier payments, salaries and bank charges without manual work. This replaced line-by-line checking of bank statements, and in the first month 77% of transactions were reconciled automatically. See the <a href="Northstar_Bank_Connections_and_Reconciliation.pdf">bank connections deck</a> for details.</p>
 
-<p align="justify">The full story is in the <a href="Northstar_Bank_Connections_and_Reconciliation.pdf">bank connections deck</a>.</p>
+<h2>User Access and Training</h2>
 
-<h2>Getting the people ready</h2>
-
-<p align="justify">Not everyone needed the same access. I worked with Sarah, Northstar's system administrator, to match each licence to the job: <b>16 full users</b> who do the accounting, <b>13 limited users</b> who do one task such as raising invoices, and <b>6 view-only users</b>, the managers who read reports. That kept access safe and saved Northstar money.</p>
-
-<p align="justify">For training, we taught a champion in each branch first, and they then taught their colleagues, because people learn best from someone they know. Some staff worried the new system would replace them; we were clear that it removes the retyping, not the job. By the end, <b>34 of 35 people were doing real work in LedgerFlow</b>. The <a href="Northstar_User_Activation_and_Training.pdf">training deck</a> has the details.</p>
-
+<p align="justify">Each of the 35 users was given a licence based on their role: 16 full users who record transactions and run reports, 13 limited users who perform one task such as raising invoices, and 6 view-only users who read reports. This kept data secure and avoided paying for access that wasn't needed. Training started with a champion in each branch, who then supported their colleagues, and by the end of onboarding 34 of the 35 users were actively working in LedgerFlow. See the <a href="Northstar_User_Activation_and_Training.pdf">training deck</a> for details.</p>
 <h2>Three moments that could have cost us the deadline</h2>
 
 <p align="justify">No onboarding goes perfectly. What matters is seeing trouble early.</p>
