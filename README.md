@@ -43,27 +43,21 @@
 <h2>User Access and Training</h2>
 
 <p align="justify">Each of the 35 users was given a licence based on their role: 16 full users who record transactions and run reports, 13 limited users who perform one task such as raising invoices, and 6 view-only users who read reports. This kept data secure and avoided paying for access that wasn't needed. Training started with a champion in each branch, who then supported their colleagues, and by the end of onboarding 34 of the 35 users were actively working in LedgerFlow. See the <a href="Northstar_User_Activation_and_Training.pdf">training deck</a> for details.</p>
-<h2>Three moments that could have cost us the deadline</h2>
 
-<p align="justify">No onboarding goes perfectly. What matters is seeing trouble early.</p>
 
-<p align="justify"><b>The busy Finance Lead.</b> At kickoff, I compared Tunde's calendar with the plan and noticed he would be closing June in the old system just when we needed his approval. I asked Daniel to protect his time that week, and the approval came on Day 10, on time.</p>
 
-<p align="justify"><b>The bank that needed two signatures.</b> On Day 2, when we requested bank access, First Bank told us it needed a second authorised person at Northstar. I raised it with Daniel the same day. It was arranged long before the deadline.</p>
 
-<p align="justify"><b>The rent in the wrong place.</b> Before switching over, we ran the old system and LedgerFlow side by side for two days and compared them line by line. That caught head office rent of ₦400,000 recorded against the Lagos branch, which would have made Lagos look far more expensive than it was. I told Daniel immediately; it was fixed and re-checked the same day, and on <b>Day 32</b> he gave the go-ahead as planned. The <a href="Northstar_Testing_Parallel_Run_and_GoLive.pdf">testing and go-live deck</a> shows how that decision was made.</p>
+<h2>Risk Management and Go-Live</h2>
 
-<h2>Day 40: what changed for Northstar</h2>
+<p align="justify">Three risks were identified early and resolved without delaying the plan. First, the Finance Lead was due to be busy with month-end work just when his approval was needed, so I agreed with the CFO to protect his time that week. Second, one bank required a second authorised signatory before it would connect, so I raised it with the CFO on the same day and it was arranged well before the deadline. Third, before go-live we ran the old system and LedgerFlow side by side to compare results, which revealed head office rent of ₦400,000 wrongly recorded against the Lagos branch. It was corrected and re-checked the same day, and the CFO approved go-live as planned. See the <a href="Northstar_Testing_Parallel_Run_and_GoLive.pdf">testing and go-live deck</a> for details.</p>
 
-<p align="justify">On Day 40, exactly as planned, Northstar closed July in LedgerFlow. Every bank was checked, and Daniel had his management report in <b>two working days instead of five</b>. All four branches now work in one system, most bank lines match themselves, and the finance team spends month-end checking numbers instead of retyping them.</p>
+<h2>Results</h2>
 
-<p align="justify">In Customer Success this is called <b>time to first value</b>: how long a customer waits before the product delivers what they bought it for. For Northstar, that was 40 days from kickoff. The <a href="Northstar_Time_to_First_Value.pdf">time to first value deck</a> breaks it down stage by stage, and the <a href="Northstar_Onboarding_Completion_Report.pdf">completion report</a> records the results, the handover and the plan for the next 90 days.</p>
+<p align="justify">Northstar completed its first month-end close in LedgerFlow exactly as planned, with every bank account reconciled and the monthly management report produced in <b>two working days instead of five</b>. All four locations now work in one system, most bank transactions are matched automatically, and the finance team spends month-end reviewing figures instead of re-entering them. The time from the start of onboarding to this first result, known as <b>time to first value</b>, was 40 days, in line with the plan. See the <a href="Northstar_Time_to_First_Value.pdf">time to first value deck</a> and the <a href="Northstar_Onboarding_Completion_Report.pdf">completion report</a> for the full results, handover and 90-day plan.</p>
 
-<h2>What I'd do differently</h2>
+<h2>Lessons Learned</h2>
 
-<p align="justify">Northstar waited three weeks between signing the contract and the start of onboarding, so its full wait for value was 61 days, not 40. Next time I would start within a week of signature, which would bring that closer to 47. I would also test repeating bills, like rent, in the very first round of testing, and check that every seat is genuinely needed before the contract is signed. One licence ended up unused.</p>
-
-<p align="justify">The biggest lesson is the one I started with: <b>onboarding is finished when the customer gets the result they paid for, not when the software is switched on.</b></p>
+<p align="justify">Onboarding began three weeks after the contract was signed, which added to the customer's total wait for value, so in future I would start within a week of signature. I would also include recurring bills, such as rent, in the first round of testing, and confirm that every licence is needed before the contract is signed, as one licence went unused. The key lesson is that <b>onboarding is complete when the customer achieves the result they paid for, not when the software is switched on.</b></p>
 
 <hr/>
 
