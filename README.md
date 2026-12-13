@@ -1,4 +1,8 @@
-# Northstar-Ledgerflow-Onboarding
+<h1 align="center">Northstar × LedgerFlow: Onboarding That Delivered</h1>
+
+<p align="center"><i>From signed contract to a 2-day month-end report, in 40 days and on plan.</i></p>
+
+<p align="center"><b>Kasham Bature</b> · Customer Success Manager</p>
 <p align="center"><img src="warehouse.png" width="75%" alt="A busy distribution warehouse with pallets, a forklift and staff checking stock"/></p>
 
 <h1>From Signed Contract to First Value in 40 Days</h1>
