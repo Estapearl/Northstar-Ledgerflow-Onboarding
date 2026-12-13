@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerFlow Banking Prototype</title>
+<meta name="claude:search" content="A clickable prototype of a cloud accounting product's banking area for a wholesale distributor. You move through onboarding days to watch four bank feeds connect, switch matching rules on and off, run automatic bank reconciliation and match leftover lines by hand, follow 35 users from invitation through training to active use, review test results, a parallel run and a go-live checklist, and see the automated alerts a customer success manager receives. It looks like a shipped finance web app with a sidebar, status cards and transaction tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, a finance product people trust with money.
+   IDEA: the real LedgerFlow banking screen a CSM would demo to Northstar.
+   PICTURE: the working app itself: bank cards, rules, a reconciliation table that ticks itself off.
+   COLOUR and TYPE: deep navy chrome, white work surface, teal for matched, amber for waiting, coral for trouble; Inter Tight + Inter.
+   LAYOUT: sidebar + work area; stacks to top tabs on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f8,#0d1322);--panel:light-dark(#ffffff,#151d31);--ink:light-dark(#14213d,#e8ecf5);--mut:light-dark(#5b6678,#9aa6bd);--line:light-dark(#e2e6ed,#26304a);--nav:#14213d;--teal:light-dark(#137a73,#4cc3b8);--tealbg:light-dark(#e2f3f1,#103a37);--amb:light-dark(#9a5b00,#f0b45a);--ambbg:light-dark(#fdf0d9,#3a2a10);--cor:light-dark(#b23a22,#ff8a70);--corbg:light-dark(#fbe3dd,#3d1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--nav);color:#dfe5f1;padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;font:700 19px "Inter Tight",sans-serif;color:#fff}
+.org{font-size:12px;color:#9fb0cc;padding:0 8px 14px;border-bottom:1px solid #26365c;margin-bottom:10px}
+.side a{display:flex;align-items:center;gap:10px;color:#c9d3e6;text-decoration:none;padding:11px 10px;border-radius:10px;font-weight:500;min-height:44px}
+.side a:hover{background:#1d2c4f}.side a[aria-current=page]{background:#1b7f79;color:#fff}
+.side svg{flex:none}
+.side .foot{margin-top:auto;font-size:12px;color:#8193b4;padding:10px 8px 0;border-top:1px solid #26365c}
+.main{display:flex;flex-direction:column}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:16px clamp(16px,3vw,32px);background:var(--panel);border-bottom:1px solid var(--line)}
+.top h1{font-size:24px}
+.day{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.day label{font-size:13px;color:var(--mut)}
+.day input{width:200px;accent-color:#1b7f79;height:44px}
+.dayv{font:700 15px "Inter Tight",sans-serif;background:var(--tealbg);color:var(--teal);padding:6px 12px;border-radius:20px;white-space:nowrap}
+.work{padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:20px;max-width:1240px;width:100%}
+.lede{color:var(--mut);max-width:760px;margin:0}
+.sample{font-size:12px;color:var(--mut)}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;padding:10px;gap:4px}.logo{padding:6px 8px;width:100%}.org,.side .foot{display:none}.side a{flex:1 1 40%;justify-content:center;font-size:14px}.day{margin-left:0}.day input{width:150px}}
+</style>
+<div class="app">
+<nav class="side" aria-label="LedgerFlow">
+<div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#1b7f79"/><path d="M7 19 L12 13 L16 16 L21 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>LedgerFlow</div>
+<div class="org">Northstar Distribution Ltd<br>Banking</div>
+<a href="#connections" data-v="connections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg>Bank connections</a>
+<a href="#rules" data-v="rules"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 4-4"/></svg>Matching rules</a>
+<a href="#reconcile" data-v="reconcile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Reconcile July</a>
+<a href="#users" data-v="users"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users &amp; training</a>
+<a href="#golive" data-v="golive"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 1-1h9l1 2h5a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-6l-1-2H5"/></svg>Go-live readiness</a>
+<a href="#alerts" data-v="alerts"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg>CSM alerts</a>
+</nav>
+<div class="main">
+<header class="top">
+<h1 id="vt">Bank connections</h1>
+<button class="btn" id="play" style="margin-left:auto">▶ Play the story</button>
+<div class="day" style="margin-left:0"><label for="dr">Onboarding day</label><input id="dr" type="range" min="1" max="42" value="20"><span class="dayv" id="dv">Day 20</span></div>
+</header>
+<main class="work" id="w"></main>
+</div>
+</div>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.bh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bh .pill{white-space:normal;text-align:center;max-width:52%}.bh h3{font-size:17px}.bh small{display:block;color:var(--mut);font-size:13px}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.ok{background:var(--tealbg);color:var(--teal)}.wait{background:var(--ambbg);color:var(--amb)}.bad{background:var(--corbg);color:var(--cor)}.off{background:var(--line);color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.dot{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px;border:2px solid var(--line);color:transparent}
+.dot.d{background:var(--teal);border-color:var(--teal);color:#fff}.dot.w{border-color:var(--amb);background:var(--ambbg)}
+.steps .dd{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.note h3{font-size:16px;margin-bottom:6px}
+.log{list-style:none;margin:0;padding:0}.log li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.log li:first-child{border-top:0}
+.log b{color:var(--mut);font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{display:block;font-size:12px;color:var(--mut)}.kpi b{font:700 24px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
+.btn{background:#1b7f79;color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;font-weight:700}
+.btn.sec{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{font-size:12px;text-align:left;color:var(--mut);font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+tr:last-child td{border-bottom:0}
+tr.new td{animation:flash 1.2s ease}
+@keyframes flash{from{background:var(--tealbg)}to{background:transparent}}
+.desc{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.why{font-size:12px;color:var(--mut);margin-top:3px}
+.sug{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sug button{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 10px;min-height:44px;font-size:13px}
+.sug button:hover{border-color:var(--teal)}
+.sug .best{border-color:var(--teal)}
+.banner{border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.banner.ok{border:1px solid var(--teal)}.banner.wait{border:1px solid var(--amb)}
+.meter{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--teal);transition:width .6s}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.rule h3{font-size:16px}.rule p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.sw{position:relative;width:52px;height:30px;border-radius:20px;border:0;background:var(--line)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px #0004}
+.sw[aria-checked=true]{background:#1b7f79}.sw[aria-checked=true]::after{left:25px}
+.ex{font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:8px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.alert{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px}
+.alert .d{font:700 14px "Inter Tight",sans-serif;color:var(--mut)}
+.alert.future{opacity:.38}
+</style>
+
+<style>
+.grp{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;padding:6px 0}
+.grp .meter{height:12px}
+.st{font-size:13px;white-space:nowrap}.st.y{color:var(--teal);font-weight:600}.st.w{color:var(--amb);font-weight:600}.st.n{color:var(--mut)}.st.x{color:var(--cor);font-weight:600}
+.sess{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.sess:first-child{border-top:0}
+.sess .d{font:700 14px "Inter Tight",sans-serif;color:var(--mut)}
+.sess h3{font-size:15px}.sess p{margin:3px 0 0;font-size:13px;color:var(--mut)}
+.lic{font-size:12px;font-weight:700;padding:3px 8px;border-radius:12px;background:var(--line)}
+.lic.F{background:var(--tealbg);color:var(--teal)}.lic.L{background:var(--ambbg);color:var(--amb)}
+</style>
+<style>
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.chk:first-child{border-top:0}
+.chk .dot{margin-top:0}
+.dec{border-radius:14px;padding:18px 20px;border:2px solid var(--teal);background:var(--tealbg)}
+.dec h3{font-size:20px;margin-bottom:6px}
+.sev{font-size:12px;font-weight:700;padding:3px 8px;border-radius:12px;white-space:nowrap}
+.sev.s1{background:var(--corbg);color:var(--cor)}.sev.s2{background:var(--ambbg);color:var(--amb)}.sev.s3{background:var(--line);color:var(--mut)}
+</style>
+<style>
+.story{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(880px,calc(100% - 24px));background:#14213d;color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 14px 40px #0006;display:none;z-index:50;gap:14px;align-items:center}
+.story.on{display:flex;flex-wrap:wrap}
+.story .tx{flex:1 1 420px;font-size:16px;line-height:1.45}
+.story .tx b{color:#7fd1b9}
+.story .ct{font-size:12px;color:#9fb0cc;margin-bottom:4px}
+.story .bt{display:flex;gap:8px}
+.story button{background:#26365c;color:#fff;border:0;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;font-weight:700}
+.story button:hover{background:#1b7f79}
+.story .bar{height:4px;background:#26365c;border-radius:4px;overflow:hidden;width:100%;margin-top:8px}.story .bar i{display:block;height:100%;background:#7fd1b9;width:0}
+@media (prefers-reduced-motion:no-preference){.story .bar i{transition:width linear}}
+.hl{outline:3px solid #e8a23a;outline-offset:4px;border-radius:14px}
+</style>
+<div class="story" id="story" role="region" aria-live="polite" aria-label="Story mode"><div class="tx"><div class="ct" id="sc"></div><div id="st"></div><div class="bar"><i id="sb"></i></div></div><div class="bt"><button id="sprev" aria-label="Previous step">◀</button><button id="spause">Pause</button><button id="snext" aria-label="Next step">▶</button><button id="sstop" aria-label="Stop story">✕</button></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const naira=n=>(n<0?"−₦":"₦")+Math.abs(n).toLocaleString("en-NG");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const BANKS=[
+ {id:"zen",name:"Zenith Bank",loc:"HQ",acct:"1000",steps:[2,9,12,13],open:12400000,bookOpen:12400000},
+ {id:"acc",name:"Access Bank",loc:"BR1 Lagos",acct:"1010",steps:[2,11,14,15],open:6200000,bookOpen:6200000},
+ {id:"gtb",name:"GTBank",loc:"BR2 Ibadan",acct:"1020",steps:[2,13,16,17],open:4025000,bookOpen:3950000},
+ {id:"fbn",name:"First Bank",loc:"BR3 Abuja",acct:"1030",steps:[2,15,18,19],open:2870000,bookOpen:2870000,flag:true}
+];
+const STEPN=["Access requested by Northstar","Bank approved the link","Connected to LedgerFlow","First transactions arrived"];
+const STEPL=["access requested by Northstar","bank approved the link","connected to LedgerFlow","first transactions arrived"];
+
+const RULES=[
+ {id:"R1",t:"Customer receipts",p:"Same amount as an open customer invoice, and the customer's name is in the bank line → mark the invoice paid.",ex:"TRF FROM IBADAN MART ₦1,240,000 → INV-2033 paid",on:true},
+ {id:"R2",t:"Supplier payments",p:"Same amount as an approved supplier bill, and the supplier's name is in the bank line → mark the bill paid.",ex:"PAYMENT TO NESTLE NIGERIA ₦1,450,000 → bill BL-0711 paid",on:true},
+ {id:"R3",t:"Transfers between Northstar accounts",p:"Line says HO TRANSFER and the same amount moves in another Northstar bank → match both sides (account 3900).",ex:"Lagos → HQ ₦2,500,000 matched in both banks",on:true},
+ {id:"R4",t:"Payroll",p:"Line starts SALARY BATCH and equals the approved payroll total for that location → match payroll.",ex:"SALARY BATCH JUL-2026 LAGOS ₦600,000",on:true},
+ {id:"R5",t:"Bank charges",p:"Line contains CHARGES, COT or SMS ALERT → record it in 6400 Bank charges (account added during setup).",ex:"SMS ALERT CHARGES ₦950 → 6400",on:true},
+ {id:"R6",t:"Cheques",p:"Cheque number in the bank line equals a cheque Northstar issued → match the cheque.",ex:"CHQ 004512 PRESENTED ₦75,000 → cheque to Mega Foods",on:true}
+];
+
+// bank lines for July: [date, text, amount, rule|null, record matched, suggestions(for manual), why manual]
+const L=(d,t,a,r,rec,sug,why,src)=>({d,t,a,r,rec,sug:sug||[],why:why||"",src:src||"Bank feed",st:"open",how:""});
+const DATA={
+ zen:[L("03 Jul","NIP/ACCESS/NORTHSTAR LAGOS/HO TRANSFER",2500000,"R3","Transfer from Lagos (3900)"),
+  L("08 Jul","RENT - ADEOLA PROPERTIES",-400000,"R2","Bill BL-0702 · Adeola Properties"),
+  L("12 Jul","IKEDC PREPAID TOKEN",-86000,"R2","Bill BL-0705 · Ikeja Electric"),
+  L("18 Jul","NIP/GTB/NORTHSTAR IBADAN/HO TRANSFER",1200000,"R3","Transfer from Ibadan (3900)"),
+  L("22 Jul","TRF TO OKAFOR AND CO",-350000,null,"",[["Bill BL-0716 · Okafor & Co · Audit fee · ₦350,000",1],["Bill BL-0720 · Okafor & Co · Tax advice · ₦180,000",0]],"The bank line has no word that tells LedgerFlow which bill this is: Okafor & Co sent two bills."),
+  L("25 Jul","SALARY BATCH JUL-2026 HQ",-900000,"R4","Payroll July · HQ"),
+  L("31 Jul","SMS ALERT CHARGES",-1200,"R5","6400 Bank charges"),
+  L("31 Jul","COT/ACCOUNT MAINTENANCE",-4500,"R5","6400 Bank charges")],
+ acc:[L("03 Jul","NIP/ZENITH/NORTHSTAR HQ/HO TRANSFER",-2500000,"R3","Transfer to HQ (3900)"),
+  L("04 Jul","TRF FROM SHOPRITE LEKKI INV1042",500000,"R1","INV-1042 · ShopRite Lekki"),
+  L("06 Jul","TRF FROM JUSTRITE IKEJA",1350000,"R1","INV-1051 · Justrite Ikeja"),
+  L("10 Jul","PAYMENT TO TOTAL ENERGIES FUEL",-190000,"R2","Bill BL-0703 · TotalEnergies"),
+  L("14 Jul","TRF FROM SPAR VI LTD",2000000,null,"",[["INV-1063 · Spar Victoria Island · ₦2,100,000 → part payment, ₦100,000 still owed",1],["INV-1070 · Market Square Surulere · ₦880,000",0]],"Spar paid ₦2,000,000 against a ₦2,100,000 invoice. The amounts differ, so rule R1 can't be sure."),
+  L("15 Jul","FIRS VAT REMITTANCE JUN",-980000,null,"",[["2200 VAT payable · June return · ₦980,000",1],["Bill BL-0703 · TotalEnergies · ₦190,000",0]],"Tax payments have no rule yet. A good candidate for a new rule."),
+  L("25 Jul","SALARY BATCH JUL-2026 LAGOS",-600000,"R4","Payroll July · Lagos"),
+  L("31 Jul","SMS ALERT CHARGES",-950,"R5","6400 Bank charges")],
+ gtb:[L("02 Jul","TRF FROM IBADAN MART",1240000,"R1","INV-2033 · Ibadan Mart"),
+  L("06 Jul","CHQ 004512 PRESENTED - MEGA FOODS SUPPLY",-75000,"R6","Cheque 004512 · Mega Foods (from migration, E4)"),
+  L("11 Jul","TRF FROM FOODCO RING ROAD",960000,"R1","INV-2041 · Foodco Ring Road"),
+  L("16 Jul","PAYMENT TO NESTLE NIGERIA PLC",-1450000,"R2","Bill BL-0711 · Nestlé Nigeria"),
+  L("18 Jul","NIP/ZENITH/NORTHSTAR HQ/HO TRANSFER",-1200000,"R3","Transfer to HQ (3900)"),
+  L("25 Jul","SALARY BATCH JUL-2026 IBADAN",-450000,"R4","Payroll July · Ibadan"),
+  L("29 Jul","TRF FROM OLUMIDE A.",85000,null,"",[["INV-2052 · Mama Bisi Stores · ₦85,000 (owner Olumide Adebayo, confirmed by credit control)",1],["INV-2048 · Spar Ibadan · ₦1,500,000",0]],"A shop owner paid from a personal account, so the customer's name isn't in the line."),
+  L("31 Jul","COT CHARGES",-3800,"R5","6400 Bank charges")],
+ fbn:[L("03 Jul","TRF FROM NEXT CASH AND CARRY",1150000,"R1","INV-3022 · Next Cash & Carry",null,"","Statement file"),
+  L("07 Jul","PAYMENT TO TOTAL ENERGIES",-160000,"R2","Bill BL-0704 · TotalEnergies",null,"","Statement file"),
+  L("10 Jul","TRF FROM SHOPRITE ABUJA JABI",900000,null,"",[["INV-3015 · ShopRite Abuja · ₦1,800,000 → part payment, ₦900,000 still owed (84 days late)",1],["INV-3029 · Grand Square Wuse · ₦620,000",0]],"Half of an overdue invoice. Amounts differ, so it needs a person.","Statement file"),
+  L("15 Jul","POS/WEB TRANSFER GRAND SQ",620000,null,"",[["INV-3029 · Grand Square Wuse · ₦620,000 (tip: teach R1 that GRAND SQ = Grand Square Wuse)",1],["INV-3015 · ShopRite Abuja · ₦1,800,000",0]],"The bank shortened the name to GRAND SQ, so R1 didn't recognise it."),
+  L("25 Jul","SALARY BATCH JUL-2026 ABUJA",-350000,"R4","Payroll July · Abuja"),
+  L("28 Jul","PAYMENT TO JABI LAKE PROPERTIES RENT",-160000,null,"",[["Bill BL-0709 · Jabi Lake Properties · Rent · ₦160,000",1],["Bill BL-0704 · TotalEnergies · ₦160,000",0]],"Same amount as another bill, and the supplier isn't in Abuja's list yet. Abuja's rules were still being tuned for its local suppliers."),
+  L("31 Jul","SMS ALERT CHARGES",-1100,"R5","6400 Bank charges")]
+};
+
+const ALERTS=[
+ {d:2,lvl:"ok",t:"Bank access requested for all 4 accounts",a:"Kickoff action. LedgerFlow logs the request date for each bank.",flow:["LedgerFlow","Tracker task 15 started"]},
+ {d:2,lvl:"wait",t:"First Bank needs a second authorised signatory",a:"Spotted when access was requested. Kasham (CSM) tells Daniel (CFO) the same day, so the second signatory is arranged long before the Day 20 deadline.",flow:["Bank portal","Zapier","Email + HubSpot task"]},
+ {d:4,lvl:"ok",t:"First Bank: second signatory named",a:"Daniel names the second signatory. The bank's approval is now on track.",flow:["Northstar","Bank portal"]},
+ {d:20,lvl:"wait",t:"9 users haven't logged in 2 days after their invitation",a:"Automatic reminder email sent to each of them; Sarah (Customer Admin) gets the list to follow up in person.",flow:["LedgerFlow","Zapier","Email + Sarah's list"]},
+ {d:18,lvl:"ok",t:"First Bank connected: all four banks live; alert closed",a:"Two days before the Day 20 deadline. Tracker task 15 is complete.",flow:["LedgerFlow","Zapier","Slack: resolved"]},
+ {d:27,lvl:"wait",t:"Abuja: 1 of 4 branch staff missed training",a:"Peter Okoro was travelling on Day 26. Task for Zainab (Abuja champion): share the recording and do a one-to-one. Done on Day 31.",flow:["Training register","Zapier","HubSpot task"]},
+ {d:31,lvl:"bad",t:"Severity-1 problem found in the parallel run, 1 day before go/no-go: fixed the same day",a:"Head office rent showing under Lagos (P3). Kasham tells Daniel the same day; Priya and Tunde fix it and re-check it that evening, so the go/no-go meeting stays on Day 32.",flow:["Problem list","Zapier","Slack + call to Sponsor"]},
+ {d:38,lvl:"wait",t:"Rita Essien (HR): no login 20 days after invitation",a:"Kasham asks Sarah and Daniel whether HR needs a seat. If not, the seat can be moved to someone who does: a right-sizing conversation before renewal.",flow:["LedgerFlow","Zapier","HubSpot task"]},
+ {d:39,lvl:"wait",t:"First reconciliation: two banks below the 80% auto-match target",a:"First Bank 57% and Access Bank 75%. Task for Priya and Tunde: tune Abuja's rules (add GRAND SQ as another name, add the rent bill) and add a tax payment rule for Lagos. Feeds the health score signal 'bank auto-match'.",flow:["LedgerFlow report","Zapier","HubSpot task"]}
+];
+const RECIPES=[
+ ["A bank approval is still pending 4 days before the due date","Email the CSM and Implementation; create a HubSpot task"],
+ ["A tracker task is due and not every bank is connected","Post in the onboarding Slack channel; set the tracker task to amber"],
+ ["A connected bank sends no transactions for 2 working days","Alert Support and the CSM: the feed may be broken"],
+ ["A user hasn't logged in 2 days after being invited","Send them a reminder email; give Sarah the list"],
+ ["A user misses their training session","Create a task for their branch champion or the Training Specialist to catch them up"],
+ ["Monthly auto-match rate for a bank falls below 80%","Create a task to review that bank's rules with the Finance Lead"]
+];
+
+
+// users: name, job, group, location, licence(F/L/V), invited, first login, trained, first real task (onboarding days; null = not yet)
+const USERS=[
+["Amaka Obi","Senior Accountant","Finance","HQ","F",18,18,23,33],["Tunde Bello","Finance Lead","Finance","HQ","F",18,18,23,33],
+["Chiamaka Eze","Receivables & Branch Accountant","Finance","HQ","F",18,19,23,33],["Ibrahim Musa","Payables & Bank Accountant","Finance","HQ","F",18,18,23,33],
+["Halima Yusuf","Payroll & Tax Officer","Finance","HQ","F",18,19,23,34],["David Okon","Inventory & Cost Accountant","Finance","HQ","F",18,20,23,34],
+["Funmi Adeyemi","Treasury & Fixed Assets Officer","Finance","HQ","F",18,19,23,33],["Emeka Nwosu","Accounts Officer","Finance","HQ","F",18,18,23,33],
+["Blessing Ojo","Accounts Assistant","Finance","HQ","F",18,21,23,35],
+["Kunle Ajayi","Head of Purchasing","Purchasing","HQ","F",18,19,24,34],["Grace Udo","Purchasing Officer","Purchasing","HQ","F",18,19,24,33],["Yusuf Garba","Purchasing Officer","Purchasing","HQ","F",18,20,24,34],
+["Ngozi Umeh","Credit Control Lead","Credit control","HQ","L",18,18,24,33],["Samuel Etim","Credit Control Officer","Credit control","HQ","L",18,19,24,34],["Aisha Lawal","Credit Control Officer","Credit control","HQ","L",18,22,24,35],
+["Daniel Mensah","CFO · Sponsor","Leadership","HQ","V",18,18,28,34],["Adaeze Nnamdi","Managing Director","Leadership","HQ","V",18,28,28,40],["Bayo Ogunleye","Operations Director","Leadership","HQ","V",18,19,28,36],
+["Sarah Lewis","Customer Admin","Admin & IT","HQ","F",14,14,15,18],["Ken Adeyemi","IT Officer","Admin & IT","HQ","L",14,14,15,18],
+["Musa Danjuma","Internal Auditor","Others","HQ","V",18,20,28,37],["Rita Essien","HR Manager","Others","HQ","V",18,null,null,null],["Tobi Alade","Logistics & Warehouse Manager","Others","HQ","V",18,22,28,36],
+["Joy Nwankwo","Accounts Officer · champion","Branch","BR1 Lagos","F",18,18,21,33],["Tolu Bakare","Branch Manager","Branch","BR1 Lagos","L",18,19,26,35],["Segun Afolabi","Sales Supervisor","Branch","BR1 Lagos","L",18,20,26,34],["Esther Danladi","Admin & Stores Officer","Branch","BR1 Lagos","L",18,19,26,33],
+["Kemi Adeleke","Accounts Officer · champion","Branch","BR2 Ibadan","F",18,18,21,33],["Wale Oyewole","Branch Manager","Branch","BR2 Ibadan","L",18,19,26,34],["Dapo Ogundipe","Sales Supervisor","Branch","BR2 Ibadan","L",18,21,26,35],["Ruth Olaniyan","Admin & Stores Officer","Branch","BR2 Ibadan","L",18,19,26,34],
+["Zainab Idris","Accounts Officer · champion","Branch","BR3 Abuja","F",18,19,21,34],["Usman Bala","Branch Manager","Branch","BR3 Abuja","L",18,23,26,36],["Peter Okoro","Sales Supervisor","Branch","BR3 Abuja","L",18,25,31,38],["Hauwa Sani","Admin & Stores Officer","Branch","BR3 Abuja","L",18,24,26,35]
+];
+const LICN={F:"Full",L:"Limited",V:"View-only"};
+const SESSIONS=[
+ {d:15,t:"Admin set-up: users, roles and security",who:"Sarah Lewis, Ken Adeyemi",by:"Training Specialist and Priya (Implementation)",len:"90 min",n:2},
+ {d:21,t:"Branch champions: train-the-trainer",who:"Joy (Lagos), Kemi (Ibadan), Zainab (Abuja)",by:"Training Specialist",len:"Half day",n:3},
+ {d:23,t:"Finance: daily work and month-end close",who:"All 9 finance staff",by:"Training Specialist and Priya",len:"2 × 2 hours",n:9},
+ {d:24,t:"Purchasing and credit control",who:"3 purchasing, 3 credit control",by:"Training Specialist",len:"90 min",n:6},
+ {d:26,t:"Branch staff: expenses, approvals, customer balances",who:"9 branch staff, online across 3 branches, recorded",by:"Training Specialist, with the 3 champions",len:"60 min",n:9,note:"8 of 9 attended. Peter Okoro (Abuja) was travelling: watched the recording and had a one-to-one with Zainab on Day 31."},
+ {d:28,t:"Leadership and view-only: dashboards and reports",who:"Leadership, internal audit, logistics, HR",by:"Training Specialist and Kasham (CSM)",len:"30 min",n:6,note:"5 of 6 attended. Rita Essien (HR) did not attend and has not logged in."}
+];
+
+// tests: id, name, steps, tester role, result on Day 28, problem id if failed, retest day
+const TESTS=[
+ ["T1","Branch sale to payment","Lagos accounts officer raises an invoice; the customer pays; the bank feed brings the payment; rule R1 matches it","Branch accounts officer, Lagos","pass"],
+ ["T2","Branch expense approval","Abuja admin officer submits fuel with a receipt photo; the branch manager approves; HQ posts it to 6100","Admin officer and manager, Abuja","fail","P1",29],
+ ["T3","Supplier bill to payment","Purchasing records a supplier bill against its order; payables schedules and pays it; the bank line matches","Purchasing and payables","pass"],
+ ["T4","Payroll by location","Payroll officer posts July salaries for HQ and each branch; the SALARY BATCH lines match","Payroll and tax officer","pass"],
+ ["T5","Bank feed and auto-match","Two days of bank lines arrive in all four banks; the rules match them","Payables and bank accountant","pass"],
+ ["T6","Customer balance look-up","A sales supervisor (limited licence) checks a customer's balance before agreeing more credit","Sales supervisor, Ibadan","fail","P2",29],
+ ["T7","Management report by branch","Tunde runs profit and loss by branch for the test week","Tunde (Finance Lead)","pass"],
+ ["T8","Month-end checklist","Finance Lead works through the close checklist in LedgerFlow","Finance Lead","pass"]
+];
+// parallel run rows: item, old way, LedgerFlow, kind, explanation, fixed day (LedgerFlow errors)
+const PAR=[
+ ["Sales · Lagos",3840000,3840000,"match",""],
+ ["Sales · Ibadan",2450000,2570000,"timing","An invoice raised late on the last day: entered in LedgerFlow the same day, in the old spreadsheet the next morning."],
+ ["Sales · Abuja",1780000,1780000,"match",""],
+ ["Supplier bills recorded",3210000,3210000,"match",""],
+ ["Fuel and delivery · Abuja",268000,286000,"old","The old spreadsheet missed one ₦18,000 fuel receipt. In LedgerFlow it was submitted with a photo on the day. LedgerFlow is right."],
+ ["VAT payable",1452731,1452730,"rounding","₦1 rounding difference in the VAT calculation."],
+ ["Bank balances · all four",26137450,26137450,"match",""],
+ ["Net profit · Lagos",912000,512000,"lf","LedgerFlow error: head office rent (₦400,000) was tagged to Lagos, because the recurring rent bill was set up with the wrong default location. Problem P3.",32],
+ ["Net profit · HQ",-1540000,-1140000,"lf","Same cause as Lagos: the rent left HQ's costs and landed in Lagos. Problem P3.",32]
+];
+const KIND={match:["Match","ok"],timing:["Timing: explained","wait"],rounding:["Rounding: explained","wait"],old:["Old-way error: LedgerFlow right","ok"],lf:["LedgerFlow error","bad"]};
+// problems: id, severity, what, found by, day found, owner, fixed day or plan
+const PROBS=[
+ ["P1",2,"Abuja expenses were sent to the Lagos branch manager for approval","Test T2",28,"Priya: approval routing by location",29],
+ ["P2",2,"Sales supervisors (limited licence) could not see customer balances","Test T6",28,"Priya: missing view permission added",29],
+ ["P3",1,"Head office rent tagged to Lagos: wrong numbers in the branch profit report","Parallel run",31,"Priya with Tunde: rent bill location fixed, July entries corrected, report re-checked the same day",31],
+ ["P4",3,"Branch report heading says \"Location\" instead of \"Branch\"","Parallel run",30,"Fix after go-live, by Day 40",40],
+ ["P5",2,"Overdue-customers report sorts by name, not by days late","Parallel run",30,"Workaround: sort by the days column. Permanent fix after go-live, by Day 40 (a go-live condition)",40]
+];
+const CHECK=[
+ ["Migrated data approved (Gate G3)",24,"Tunde signed the opening balances"],
+ ["All four banks connected",18,"All four live by Day 18; First Bank's second signatory was arranged at kickoff"],
+ ["At least 90% of users trained",31,"34 of 35 trained"],
+ ["All end-to-end tests passed",29,"8 of 8 after two fixes and a re-test"],
+ ["Every parallel-run difference explained",31,"9 lines: 4 match, 3 explained, 2 caused by one LedgerFlow error (fixed)"],
+ ["No open severity-1 problems",31,"P3 fixed and re-checked on Day 31"],
+ ["Support plan ready: two weeks of hypercare",31,"LedgerFlow Support runs a daily check-in for the first two weeks"],
+ ["Rollback plan agreed",30,"The old system stays available, read-only, for 90 days"]
+];
+let view="connections",day=20,bank="gtb";
+const ruleOn=id=>RULES.find(r=>r.id===id).on;
+
+function bankState(b){
+ const s=b.steps;
+ if(day>=s[3])return["Connected","ok"];
+ if(day>=s[2])return["Connected","ok"];
+ if(day>=s[1])return["Approved, connecting","wait"];
+ if(b.flag&&day<4)return["Needs 2nd signatory: Sponsor told","wait"];
+ return["Waiting for bank approval","wait"];
+}
+
+function vConnections(){
+ const n=BANKS.filter(b=>day>=b.steps[2]).length;
+ const ev=[];BANKS.forEach(b=>b.steps.forEach((d,i)=>{if(d<=day)ev.push([d,b.name+" ("+b.loc+"): "+STEPL[i]])}));
+ ev.sort((a,b)=>b[0]-a[0]);
+ return `<p class="lede">Each bank account gets a live <b>bank feed</b>: once connected, every payment in or out arrives in LedgerFlow by itself, daily. Drag the onboarding day at the top to replay how Northstar's four banks connected. Tracker task 15 was due on <b>Day 20</b>.</p>
+ <div class="sum"><div class="kpi"><span>Banks connected</span><b>${n} of 4</b></div><div class="kpi"><span>Tracker task 15 (due Day 20)</span><b style="color:var(${n===4?"--teal":day>=20?"--cor":"--amb"})">${n===4?"Done":day>20?"Late":day===20?"Due today":"In progress"}</b></div><div class="kpi"><span>Onboarding day</span><b>${day} of 42</b></div></div>
+ <div class="cards">${BANKS.map(b=>{const [lab,c]=bankState(b);return `<article class="card"><div class="bh"><div><h3>${b.name}</h3><small>${b.loc} · LedgerFlow account ${b.acct}</small></div><span class="pill ${c}">${lab}</span></div>
+ <ol class="steps">${b.steps.map((d,i)=>{const done=day>=d;const w=!done&&(i===0||day>=b.steps[i-1]);return `<li><span class="dot ${done?"d":w?"w":""}" aria-hidden="true">✓</span>${STEPN[i]}<span class="dd">${done?"Day "+d:w?"waiting":"—"}</span></li>`}).join("")}</ol></article>`}).join("")}</div>
+ <section class="note"><h3>What happened, newest first</h3>${ev.length?`<ul class="log">${ev.map(e=>`<li><b>Day ${e[0]}</b><span>${esc(e[1])}</span></li>`).join("")}</ul>`:`<p class="lede">Nothing yet. Bank access is requested at kickoff on Day 2.</p>`}</section>
+ <p class="sample">Who does it: Northstar's signatories approve, Northstar IT supports, Priya (Implementation) connects, Kasham (CSM) asks about approval rules at kickoff and clears blockers.</p>`;
+}
+
+function vRules(){
+ return `<p class="lede">Rules are instructions Priya and Tunde write <b>once</b>. Every time new bank lines arrive, LedgerFlow runs them and ticks off what it can by itself. Switch a rule off, then run the July reconciliation to see what changes. Switch it back on and LedgerFlow runs it again straight away on any lines still waiting.</p>
+ <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">${RULES.map(r=>{const used=Object.values(DATA).flat().filter(l=>l.r===r.id).length;return `<article class="card"><div class="rule"><div><h3>${r.id} · ${r.t}</h3><p>${r.p}</p></div><button class="sw" role="switch" aria-checked="${r.on}" aria-label="${r.t}" data-rule="${r.id}"></button></div><div class="ex">Example: ${esc(r.ex)}</div><small class="sample">Lines in July it can match: ${used}</small></article>`}).join("")}</div>
+ <section class="note"><h3>What a rule can't do</h3><p class="lede">A rule needs clues: the same amount and a recognisable name or number. Part payments, shortened names and payments from personal accounts have no clean clue, so they wait for a person. Good rules cut the pile; they never remove the need for a person to check.</p></section>`;
+}
+
+function stats(b){const ls=DATA[b];const auto=ls.filter(l=>l.st==="auto").length,man=ls.filter(l=>l.st==="manual").length,open=ls.filter(l=>l.st==="open").length;return{ls,auto,man,open,total:ls.length}}
+function vReconcile(){
+ const B=BANKS.find(x=>x.id===bank),S=stats(bank);
+ const sumAll=S.ls.reduce((a,l)=>a+l.a,0),bankClose=B.open+sumAll;
+ const left=S.ls.filter(l=>l.st==="open").reduce((a,l)=>a+Math.abs(l.a),0);
+ const ran=S.auto+S.man>0||S.ls.some(l=>l.ran);
+ const chq=S.ls.find(l=>l.r==="R6");
+ const pct=Math.round(S.auto/S.total*100);
+ return `<p class="lede">The first month-end in LedgerFlow (onboarding Day 39). The bank lines below came in by themselves. <b>Run auto-match</b> lets the rules tick off what they can; you match the rest by hand, the way Tunde's team does.</p>
+ <div class="tabs" role="group" aria-label="Bank account">${BANKS.map(b=>{const s=stats(b.id);return `<button class="tab" aria-pressed="${b.id===bank}" data-bank="${b.id}">${b.name} · ${b.loc}${s.open===0?" ✓":""}</button>`}).join("")}</div>
+ <div class="sum"><div class="kpi"><span>Bank statement, 31 July</span><b class="num">${naira(bankClose)}</b></div><div class="kpi"><span>Matched automatically</span><b>${S.auto} of ${S.total}</b><div class="meter" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><div class="kpi"><span>Matched by a person</span><b>${S.man}</b></div><div class="kpi"><span>Left to match</span><b class="num" style="color:var(${S.open?"--amb":"--teal"})">${S.open} · ${naira(left)}</b></div></div>
+ ${B.id==="gtb"?`<div class="banner ${chq.st==="open"?"wait":"ok"}"><span class="pill ${chq.st==="open"?"wait":"ok"}">${chq.st==="open"?"Open item":"Cleared"}</span><div><b>Carried over from the data migration (E4):</b> cheque 004512 to Mega Foods, ₦75,000. ${chq.st==="open"?"LedgerFlow already shows it paid; the bank doesn't yet. It should appear in July.":"The bank cashed it on 6 July. Books and bank now agree, and exception E4 is closed."}</div></div>`:""}
+ ${B.flag?`<div class="banner wait"><span class="pill wait">Rules still tuning</span><div>Lines marked <b>Statement file</b> arrived before the feed connected on Day 18. Abuja's rules were still being tuned for its local suppliers, so more lines need a person this first month.</div></div>`:""}
+ ${S.open===0?`<div class="banner ok"><span class="pill ok">Reconciled</span><div>Every line is explained. LedgerFlow's balance for account ${B.acct} on 31 July is <b>${naira(B.bookOpen+S.ls.filter(l=>l.r!=="R6").reduce((a,l)=>a+l.a,0))}</b>, the same as the bank statement. ${pct<80?"Auto-match was "+pct+"%: below the 80% target, so the rules need tuning.":"Auto-match "+pct+"%: on target."}</div></div>`:""}
+ <div class="bar"><button class="btn" id="run">Run auto-match</button><button class="btn sec" id="reset">Start this bank again</button></div>
+ <div class="tbl"><table><thead><tr><th>Date</th><th>Bank line (as the bank wrote it)</th><th class="num">Amount</th><th>Source</th><th>Status</th></tr></thead><tbody>${S.ls.map((l,i)=>`<tr class="${l.flash?"new":""}"><td class="num" style="text-align:left">${l.d}</td><td><div class="desc">${esc(l.t)}</div>${l.st==="open"&&l.ran?`<div class="why">${esc(l.r&&!ruleOn(l.r)?"Rule "+l.r+" is switched off.":l.why)}</div><div class="sug">${(l.sug.length?l.sug:[[l.rec,1]]).map((s,k)=>`<button data-m="${i}" data-k="${k}" class="${s[1]?"best":""}">${s[1]?"Best match: ":""}${esc(s[0])}</button>`).join("")}</div>`:""}</td><td class="num" style="color:var(${l.a<0?"--ink":"--teal"})">${naira(l.a)}</td><td style="font-size:13px;color:var(--mut)">${l.src}</td><td>${l.st==="auto"?`<span class="pill ok">Auto · ${l.r}</span><div class="why">${esc(l.rec)}</div>`:l.st==="manual"?`<span class="pill ok" style="background:var(--line);color:var(--ink)">By a person</span><div class="why">${esc(l.how)}</div>`:l.ran?`<span class="pill wait">Needs a person</span>`:`<span class="pill off">Not matched yet</span>`}</td></tr>`).join("")}</tbody></table></div>
+ <p class="sample">Bank charges go to 6400 Bank charges, an account added during setup.</p>`;
+}
+
+function vAlerts(){
+ return `<p class="lede">The CSM doesn't watch four banks by hand. A few automations watch for trouble and tell the right person. They run on events from LedgerFlow, passed through a workflow tool such as Zapier or Make, to email, Slack, HubSpot and the tracker. Drag the onboarding day to replay them.</p>
+ <section class="note"><h3>The automation recipes</h3><div class="tbl" style="border:0"><table style="min-width:560px"><thead><tr><th>When this happens</th><th>Then automatically</th></tr></thead><tbody>${RECIPES.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div></section>
+ <div class="cards" style="grid-template-columns:1fr">${ALERTS.map(a=>`<article class="card alert ${a.d>day?"future":""}"><div class="d">Day ${a.d}</div><div><div class="bh" style="justify-content:flex-start;gap:12px;flex-wrap:wrap"><h3 style="font-size:16px">${esc(a.t)}</h3><span class="pill ${a.d>day?"off":a.lvl}">${a.d>day?"Not yet":a.lvl==="bad"?"Escalated":a.lvl==="wait"?"Warning":"Info"}</span></div><p class="lede" style="margin:6px 0 10px">${esc(a.a)}</p><div class="flow">${a.flow.map(f=>`<span>${esc(f)}</span>`).join("→")}</div></div></article>`).join("")}</div>
+ <p class="sample">The automation tools do the watching and the telling. The reconciliation itself happens inside LedgerFlow.</p>`;
+}
+
+
+let ufilter="All";
+function stCell(v,inv){if(v!==null&&v<=day)return `<span class="st y">Day ${v} ✓</span>`;if(inv!==null&&inv<=day&&day-inv>=2&&v===null||(v!==null&&v>day&&inv<=day&&day-inv>=2))return `<span class="st w">waiting</span>`;return `<span class="st n">—</span>`}
+function vUsers(){
+ const U=USERS,n=U.length,c=i=>U.filter(u=>u[i]!==null&&u[i]<=day).length;
+ const inv=c(5),log=c(6),tr=c(7),act=c(8);
+ const groups=[["Finance",u=>u[2]==="Finance"],["Purchasing",u=>u[2]==="Purchasing"],["Credit control",u=>u[2]==="Credit control"],["Leadership",u=>u[2]==="Leadership"],["Admin & IT",u=>u[2]==="Admin & IT"],["Others",u=>u[2]==="Others"],["Lagos branch",u=>u[3]==="BR1 Lagos"],["Ibadan branch",u=>u[3]==="BR2 Ibadan"],["Abuja branch",u=>u[3]==="BR3 Abuja"]];
+ const lc=k=>U.filter(u=>u[4]===k).length;
+ const shown=U.filter(u=>ufilter==="All"||u[3]===ufilter);
+ return `<p class="lede">All 35 Northstar users, from invitation to <b>active</b>. A person counts as active only when they have logged in <b>and</b> done one real task in the live system after go-live (Day 32). Drag the onboarding day to watch activation grow.</p>
+ <div class="sum"><div class="kpi"><span>Invited</span><b>${inv} of ${n}</b></div><div class="kpi"><span>Logged in</span><b>${log} of ${n}</b></div><div class="kpi"><span>Trained</span><b>${tr} of ${n}</b><div class="meter" style="margin-top:8px"><i style="width:${Math.round(tr/n*100)}%"></i></div></div><div class="kpi"><span>Active (real task done)</span><b style="color:var(${act/n>=.9?"--teal":"--ink"})">${act} of ${n} · ${Math.round(act/n*100)}%</b><div class="meter" style="margin-top:8px"><i style="width:${Math.round(act/n*100)}%"></i></div></div></div>
+ <div class="sum"><div class="kpi"><span>Full licences</span><b>${lc("F")}</b><span>post entries that change the accounts</span></div><div class="kpi"><span>Limited licences</span><b>${lc("L")}</b><span>expenses, approvals, look-ups</span></div><div class="kpi"><span>View-only licences</span><b>${lc("V")}</b><span>dashboards and reports</span></div><div class="kpi"><span>Targets</span><b style="font-size:17px">90% trained by go-live · 90% active by Day 42</b></div></div>
+ <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">
+ <section class="note"><h3>Active users by group</h3>${groups.map(([g,f])=>{const m=U.filter(f),a=m.filter(u=>u[8]!==null&&u[8]<=day).length,p=Math.round(a/m.length*100);return `<div class="grp"><span>${g}</span><div class="meter"><i style="width:${p}%"></i></div><span class="num">${a}/${m.length}</span></div>`}).join("")}</section>
+ <section class="note"><h3>Training sessions (practice company, real Northstar data copy)</h3>${SESSIONS.map(t=>`<div class="sess ${t.d>day?"future":""}" style="${t.d>day?"opacity:.4":""}"><span class="d">Day ${t.d}</span><div><h3>${esc(t.t)}</h3><p>${esc(t.who)} · ${esc(t.len)} · run by ${esc(t.by)}</p>${t.note&&t.d<=day?`<p style="color:var(--amb)">${esc(t.note)}</p>`:""}</div><span class="pill ${t.d<=day?"ok":"off"}">${t.d<=day?"Done":"Planned"}</span></div>`).join("")}</section></div>
+ <div class="tabs" role="group" aria-label="Location">${["All","HQ","BR1 Lagos","BR2 Ibadan","BR3 Abuja"].map(f=>`<button class="tab" aria-pressed="${f===ufilter}" data-uf="${f}">${f==="All"?"All 35":f}</button>`).join("")}</div>
+ <div class="tbl"><table><thead><tr><th>Person</th><th>Location</th><th>Licence</th><th>Invited</th><th>Logged in</th><th>Trained</th><th>First real task</th></tr></thead><tbody>${shown.map(u=>`<tr><td><b>${esc(u[0])}</b><div class="why">${esc(u[1])}</div></td><td style="white-space:nowrap">${u[3]}</td><td><span class="lic ${u[4]}">${LICN[u[4]]}</span></td><td>${stCell(u[5],u[5])}</td><td>${u[6]===null&&day>=38?`<span class="st x">not yet</span>`:stCell(u[6],u[5])}</td><td>${u[7]===null&&day>=28?`<span class="st x">missed</span>`:u[7]!==null&&u[7]<=day?stCell(u[7],u[5]):`<span class="st n">${u[7]===null?"—":"Day "+u[7]+" planned"}</span>`}</td><td>${u[8]===null&&day>=38?`<span class="st x">none yet</span>`:u[8]!==null&&u[8]<=day?stCell(u[8],u[5]):day<32?`<span class="st n">after go-live</span>`:stCell(u[8],u[5])}</td></tr>`).join("")}</tbody></table></div>
+ <p class="sample">Who does it: Sarah (Customer Admin) invites and sets roles; the Training Specialist trains, with the three branch champions; Kasham (CSM) watches the numbers and follows up on anyone falling behind.</p>`;
+}
+
+function vGolive(){
+ const tRes=t=>day<28?"planned":t[4]==="pass"?"pass":day>=t[6]?"retest":"fail";
+ const tp=TESTS.filter(t=>["pass","retest"].includes(tRes(t))).length;
+ const par=day>=30,expl=day>=31;
+ const openP=PROBS.filter(p=>day>=p[4]&&!(day>=p[6]));
+ const s1=openP.filter(p=>p[1]===1).length;
+ const chk=CHECK.filter(c=>day>=c[1]).length;
+ const decided=day>=32;
+ const fmt=n=>naira(n);
+ return `<p class="lede">The last checks before Northstar switches to LedgerFlow: real tasks tested end to end (Day 28), the same week run both the old way and in LedgerFlow (Days 30–31), problems graded and fixed, and the CFO's go/no-go decision (Gate G4). Drag the onboarding day to replay it.</p>
+ <div class="sum"><div class="kpi"><span>End-to-end tests passed</span><b>${day<28?"Not started":tp+" of "+TESTS.length}</b></div><div class="kpi"><span>Parallel-run items explained</span><b>${!par?"Not started":expl?"9 of 9":"In progress"}</b></div><div class="kpi"><span>Open problems</span><b style="color:var(${s1?"--cor":openP.length?"--amb":"--teal"})">${openP.length}${s1?" · "+s1+" severity 1":""}</b></div><div class="kpi"><span>Go/no-go checklist</span><b>${chk} of ${CHECK.length}</b><div class="meter" style="margin-top:8px"><i style="width:${Math.round(chk/CHECK.length*100)}%"></i></div></div></div>
+ ${decided?`<div class="dec"><h3>Gate G4 · Day 32 · GO, with two conditions</h3><p style="margin:0">Daniel (CFO) approved go-live on Day 32, as planned. P3 had been fixed and re-checked the day before. <b>Conditions:</b> fix P4 and P5 by Day 40; daily hypercare check-ins for two weeks. Recommended by Tunde (Finance Lead) · technical readiness confirmed by Priya · decision recorded by Kasham (CSM).</p></div>`:day>=31?`<div class="banner wait"><span class="pill wait">Fixed same day</span><div>The severity-1 problem (P3) was found and fixed on Day 31, and Daniel was told straight away. The go/no-go meeting stays on <b>Day 32</b>.</div></div>`:""}
+ <section class="note"><h3>1 · End-to-end tests (Day 28): real people, real tasks</h3><div class="tbl" style="border:0"><table><thead><tr><th>Test</th><th>What happens</th><th>Who tests</th><th>Result</th></tr></thead><tbody>${TESTS.map(t=>{const r=tRes(t);return `<tr><td><b>${t[0]} · ${esc(t[1])}</b></td><td style="font-size:13px">${esc(t[2])}</td><td style="font-size:13px">${esc(t[3])}</td><td>${r==="planned"?`<span class="pill off">Planned</span>`:r==="pass"?`<span class="pill ok">Pass</span>`:r==="retest"?`<span class="pill ok">Pass on re-test</span><div class="why">Failed Day 28 (${t[5]}), fixed and re-tested Day ${t[6]}</div>`:`<span class="pill bad">Fail</span><div class="why">Problem ${t[5]}</div>`}</td></tr>`}).join("")}</tbody></table></div></section>
+ <section class="note"><h3>2 · Parallel run (Days 30–31): the same week, both ways</h3>${!par?`<p class="lede">Starts on Day 30.</p>`:`<div class="tbl" style="border:0"><table><thead><tr><th>What</th><th class="num">Old way</th><th class="num">LedgerFlow</th><th class="num">Difference</th><th>Result</th></tr></thead><tbody>${PAR.map(r=>{const d=r[2]-r[1];const k=KIND[r[3]];const fixed=r[3]==="lf"&&day>=r[5];return `<tr><td><b>${esc(r[0])}</b>${(expl||r[3]==="match")&&r[4]?`<div class="why">${esc(r[4])}</div>`:""}</td><td class="num">${fmt(r[1])}</td><td class="num">${fmt(r[2])}</td><td class="num" style="color:var(${d?"--amb":"--mut"})">${d?(d>0?"+":"")+fmt(d):"—"}</td><td>${r[3]==="match"?`<span class="pill ok">Match</span>`:!expl?`<span class="pill wait">Being explained</span>`:fixed?`<span class="pill ok">Fixed · matches</span>`:`<span class="pill ${k[1]}">${k[0]}</span>`}</td></tr>`}).join("")}</tbody></table></div>`}</section>
+ <section class="note"><h3>3 · Problem list, by severity</h3><p class="lede" style="margin-bottom:8px">Severity 1 = wrong numbers or people can't work: must be fixed before go-live. Severity 2 = wrong, but a workaround exists. Severity 3 = cosmetic: can wait.</p>${PROBS.filter(p=>day>=p[4]).length?`<div class="tbl" style="border:0"><table><thead><tr><th>Problem</th><th>Severity</th><th>Found by</th><th>Fix</th><th>Status</th></tr></thead><tbody>${PROBS.filter(p=>day>=p[4]).map(p=>`<tr><td><b>${p[0]}</b> · ${esc(p[2])}</td><td><span class="sev s${p[1]}">Severity ${p[1]}</span></td><td style="font-size:13px">${p[3]} · Day ${p[4]}</td><td style="font-size:13px">${esc(p[5])}</td><td>${day>=p[6]?`<span class="pill ok">Fixed Day ${p[6]}</span>`:p[6]>=40?`<span class="pill wait">After go-live</span>`:`<span class="pill bad">Open</span>`}</td></tr>`).join("")}</tbody></table></div>`:`<p class="lede">No problems logged yet.</p>`}</section>
+ <section class="note"><h3>4 · Go/no-go checklist (Gate G4)</h3>${CHECK.map(c=>{const ok=day>=c[1];return `<div class="chk"><span class="dot ${ok?"d":""}" aria-hidden="true">✓</span><div><b>${esc(c[0])}</b><div class="why">${ok?esc(c[2]):"Not yet"}</div></div><span class="st ${ok?"y":"n"}">${ok?"Day "+c[1]:"—"}</span></div>`}).join("")}</section>
+ <p class="sample">Who does it: Tunde and the finance team run the tests and the parallel run; Priya fixes set-up problems; LedgerFlow Support prepares hypercare; Daniel decides; Kasham prepares the checklist, runs the meeting and records the decision.</p>`;
+}
+const TITLES={connections:"Bank connections",rules:"Matching rules",reconcile:"Reconcile July 2026",alerts:"CSM alerts",users:"Users & training",golive:"Go-live readiness"};
+function render(){
+ $("#vt").textContent=TITLES[view];
+ document.querySelectorAll(".side a").forEach(a=>{if(a.dataset.v===view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $(".day").style.visibility=view==="reconcile"||view==="rules"?"hidden":"visible";
+ $("#w").innerHTML=view==="rules"?vRules():view==="reconcile"?vReconcile():view==="alerts"?vAlerts():view==="users"?vUsers():view==="golive"?vGolive():vConnections();
+ Object.values(DATA).flat().forEach(l=>l.flash=false);
+}
+function route(){const h=location.hash.slice(1);view=TITLES[h]?h:"connections";render()}
+window.addEventListener("hashchange",route);
+$("#dr").addEventListener("input",e=>{day=+e.target.value;$("#dv").textContent="Day "+day;render()});
+$("#w").addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.rule){const r=RULES.find(x=>x.id===t.dataset.rule);r.on=!r.on;Object.values(DATA).flat().forEach(l=>{if(l.r!==r.id)return;if(!r.on&&l.st==="auto"){l.st="open"}else if(r.on&&l.ran&&l.st==="open"){l.st="auto";l.flash=true}});render();return}
+ if(t.dataset.bank){bank=t.dataset.bank;render();return}
+ if(t.dataset.uf){ufilter=t.dataset.uf;render();return}
+ if(t.id==="run"){DATA[bank].forEach(l=>{l.ran=true;if(l.st==="open"&&l.r&&ruleOn(l.r)){l.st="auto";l.flash=true}});render();return}
+ if(t.id==="reset"){DATA[bank].forEach(l=>{l.st="open";l.ran=false;l.how=""});render();return}
+ if(t.dataset.m!==undefined){const l=DATA[bank][+t.dataset.m];const list=l.sug.length?l.sug:[[l.rec,1]];const s=list[+t.dataset.k];
+  if(!s[1]){t.textContent="✗ Amount or name doesn't fit this record. Try another.";t.style.borderColor="var(--cor)";return}
+  l.st="manual";l.how=s[0];l.flash=true;render()}
+});
+
+const STORY=[
+ {v:"connections",d:2,t:"<b>Day 2 · Kickoff.</b> Bank access is requested for all four Northstar banks straight away, because banks are the slowest part of any onboarding."},
+ {v:"connections",d:14,t:"<b>Day 14.</b> Zenith (head office) and Access (Lagos) are connected. Their payments now flow into LedgerFlow by themselves."},
+ {v:"alerts",d:2,t:"<b>Day 2 · A risk spotted early.</b> First Bank (Abuja) needs a second authorised signatory. Kasham tells Daniel the same day, so it is arranged long before the deadline."},
+ {v:"users",d:18,t:"<b>Day 18 · Invitations.</b> Sarah invites all 35 users, each with the right licence: 16 full, 13 limited, 6 view-only."},
+ {v:"connections",d:18,t:"<b>Day 18.</b> First Bank connects. All four banks are live, two days before the Day 20 deadline."},
+ {v:"alerts",d:20,t:"<b>Day 20 · Reminders.</b> Nine users haven't logged in two days after their invitation, so reminders go out automatically and Sarah follows up."},
+ {v:"users",d:23,t:"<b>Day 23 · Finance trained.</b> The 9-person finance team learns daily work and month-end close in a practice company."},
+ {v:"users",d:26,t:"<b>Day 26 · Branch staff trained,</b> with the three branch champions. One Abuja supervisor missed it; his champion catches him up on Day 31."},
+ {v:"golive",d:28,t:"<b>Day 28 · End-to-end tests.</b> Real people do real tasks. Six pass; two fail: both are set-up mistakes.",sec:0},
+ {v:"golive",d:29,t:"<b>Day 29.</b> Priya fixes both problems; the re-tests pass. 8 of 8.",sec:0},
+ {v:"golive",d:30,t:"<b>Day 30 · Parallel run.</b> The same week's work is done the old way and in LedgerFlow, and the answers compared.",sec:1},
+ {v:"golive",d:31,t:"<b>Day 31 · A critical error.</b> Head office rent is showing under Lagos: ₦400,000 in the wrong branch. Kasham tells Daniel at once, and Priya and Tunde fix and re-check it the same day.",sec:3},
+ {v:"golive",d:32,t:"<b>Day 32 · Gate G4, on plan.</b> The checklist is 8 of 8. Daniel decides: <b>GO, with two conditions</b>. Northstar now works in LedgerFlow."},
+ {v:"reconcile",d:39,t:"<b>Day 39 · First month-end.</b> Every bank line from July is waiting to be checked. Watch GTBank…",act:"gtbReset"},
+ {v:"reconcile",d:39,t:"<b>The rules run.</b> 7 of 8 lines are matched automatically, including the ₦75,000 cheque left over from the data migration.",act:"gtbRun"},
+ {v:"reconcile",d:39,t:"<b>A person handles the last one.</b> ₦85,000 from \"Olumide A.\" is Mama Bisi Stores paying its invoice. GTBank is reconciled.",act:"gtbMatch"},
+ {v:"alerts",d:39,t:"<b>Day 39 · Follow-up.</b> Two banks are below the 80% auto-match target, so a task goes to Priya and Tunde to tune the rules."},
+ {v:"users",d:42,t:"<b>Day 42 · End of onboarding.</b> 34 of 35 people trained and active: 97%. The one unused HR seat becomes a right-sizing conversation."}
+];
+let si=-1,stimer=null,spaused=false;const SDUR=6500;
+function bar(go){const b=$("#sb");b.style.transitionDuration="0ms";b.style.width="0";if(go){requestAnimationFrame(()=>{b.style.transitionDuration=SDUR+"ms";b.style.width="100%"})}}
+function sAct(a){const L=DATA.gtb;if(a==="gtbReset"){bank="gtb";L.forEach(l=>{l.st="open";l.ran=false;l.how=""})}
+ if(a==="gtbRun"){bank="gtb";L.forEach(l=>{l.ran=true;if(l.st==="open"&&l.r&&ruleOn(l.r)){l.st="auto";l.flash=true}})}
+ if(a==="gtbMatch"){bank="gtb";L.forEach(l=>{if(l.st==="open"&&l.ran){const s0=(l.sug.length?l.sug:[[l.rec,1]]).find(x=>x[1]);l.st="manual";l.how=s0[0];l.flash=true}})}}
+function sShow(i){
+ si=Math.max(0,Math.min(STORY.length-1,i));const S=STORY[si];
+ day=S.d;$("#dr").value=day;$("#dv").textContent="Day "+day;
+ if(S.act)sAct(S.act);
+ view=S.v;if(location.hash!=="#"+view)history.replaceState(null,"","#"+view);render();
+ window.scrollTo({top:0});
+ if(S.sec!==undefined){const el=document.querySelectorAll("#w section.note")[S.sec];if(el){el.classList.add("hl");el.scrollIntoView({block:"start"})}}
+ $("#sc").textContent="Step "+(si+1)+" of "+STORY.length;$("#st").innerHTML=S.t;
+ clearTimeout(stimer);if(!spaused&&si<STORY.length-1){bar(true);stimer=setTimeout(()=>sShow(si+1),SDUR)}else bar(false);
+}
+function sStart(){spaused=false;$("#spause").textContent="Pause";$("#story").classList.add("on");sShow(0)}
+function sStop(){clearTimeout(stimer);si=-1;$("#story").classList.remove("on")}
+$("#play").addEventListener("click",sStart);
+$("#sstop").addEventListener("click",sStop);
+$("#snext").addEventListener("click",()=>sShow(si+1));
+$("#sprev").addEventListener("click",()=>sShow(si-1));
+$("#spause").addEventListener("click",()=>{spaused=!spaused;$("#spause").textContent=spaused?"Resume":"Pause";sShow(si)});
+route();
+}
+</script>
+</body>
+</html>
