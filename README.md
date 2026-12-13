@@ -76,11 +76,6 @@
 
 <p><b>Kasham Bature</b> · <a href="https://www.linkedin.com/in/kasham-bature/">LinkedIn</a> · <a href="mailto:kashampearl@gmail.com">kashampearl@gmail.com</a></p>
 
-## What I'd do differently
-
-Northstar waited three weeks between signing the contract and the start of onboarding, so its full wait for value was 61 days, not 40. Next time I would start within a week of signature, which would bring that closer to 47. I would also test repeating bills, like rent, in the very first round of testing, and check that every seat is genuinely needed before the contract is signed. One licence ended up unused.
-
-The biggest lesson is the one I started with: **onboarding is finished when the customer gets the result they paid for, not when the software is switched on.**
 
 ---
 
