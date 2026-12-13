@@ -1,5 +1,5 @@
 # Northstar-Ledgerflow-Onboarding
-# From Signed Contract to First Value in 40 Days
+## From Signed Contract to First Value in 40 Days
 
 ### A customer onboarding case study · Northstar Distribution × LedgerFlow
 
@@ -9,7 +9,6 @@
 
 [▶ Watch the presentation](Northstar_LedgerFlow_Presentation.pdf) · [Try the live prototype](https://estapearl.github.io/northstar-ledgerflow-onboarding/) · [Read the completion report](Northstar_Onboarding_Completion_Report.pdf)
 
-> *This is a portfolio case study. The companies, people and figures are illustrative; the process, documents and measures follow standard Customer Success practice.*
 
 ---
 
