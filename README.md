@@ -7,7 +7,8 @@
 
 *How I took a new customer from "we've bought it but nothing works yet" to closing their first month in the new system on the planned day, cutting their monthly report from **5 working days to 2**.*
 
-[▶ Watch the presentation](Northstar_LedgerFlow_Presentation.pdf) · [Try the live prototype](https://estapearl.github.io/northstar-ledgerflow-onboarding/) · [Read the completion report](Northstar_Onboarding_Completion_Report.pdf)
+[▶ Watch the presentation](Northstar_LedgerFlow_Presentation.pdf). 
+[Read the completion report](Northstar_Onboarding_Completion_Report.pdf).
 
 
 ---
