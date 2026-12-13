@@ -22,16 +22,13 @@
 <p align="justify">Northstar subscribed to <b>LedgerFlow</b>, a cloud accounting platform, to bring all its branches into one system, automate bank checks, and cut the monthly report from <b>five working days to two</b>.</p>
 <h2>Bought, but not ready</h2>
 
-<p align="justify">I was assigned as Northstar's Customer Success Manager three weeks after the contract was signed. Nothing had moved. The old records were still in the old system, no bank account was connected, the finance team hadn't agreed how their accounts should be organised, and only 8 of the 35 people with a licence had ever logged in.</p>
+<h2>The Situation at Handover</h2>
 
-<p align="justify">It would have been easy to treat this as a login problem and start chasing users. But low logins were only a symptom. <b>Northstar had bought the software, but it wasn't yet ready to run its accounting on it.</b> That was the problem I needed to solve.</p>
+<p align="justify">I was assigned the Northstar account as Customer Success Manager three weeks after the contract was signed. My role was to lead the onboarding from start to finish: agree clear goals with the customer, coordinate the setup with LedgerFlow's implementation team, keep every task on schedule, remove blockers, and make sure Northstar achieved the result it paid for. At handover, onboarding had not started. No records had been moved, no bank account was connected, the account structure was not agreed, and only 8 of the 35 licensed users had logged in.</p>
 
-<h2>Agreeing what "success" means</h2>
+<h2>Defining Success</h2>
 
-<p align="justify">In my first week, I sat down with Daniel and his Finance Lead, Tunde, to agree one finish line. Not "everyone has logged in", not "the system is set up", but the result they had paid for:</p>
-
-<blockquote><p align="justify"><b>Close the first month in LedgerFlow, with every bank account checked, and produce the management report in two working days.</b></p></blockquote>
-
+<p align="justify">In the first week, I met with Daniel Mensah, the Chief Financial Officer, and Tunde Bello, the Finance Lead, to agree what success would look like. We defined it as a business result, not system activity: <b>close the first month in LedgerFlow, with every bank account checked, and produce the management report in two working days.</b> This was recorded in a Customer Success Plan, signed by the CFO on Day 5, with four goals: faster reports, all branches in one system, automatic bank checks, and a team confident using the platform. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
 <p align="justify">We wrote this into a Customer Success Plan that Daniel signed on Day 5, alongside four goals: faster reports, every branch in one system, bank checks done by the system, and a team confident using it. A roadmap set out every deliverable, who owned it and when it was due, and the kickoff deck walked the whole team through it. To understand the product itself, see the <a href="LedgerFlow_Product_Overview.pdf">LedgerFlow product overview</a>.</p>
 
 <h2>Six checkpoints, like moving house</h2>
