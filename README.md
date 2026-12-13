@@ -15,14 +15,13 @@
 
 <hr/>
 
-<h2>Five days to answer one question</h2>
+<h2>The Customer and the Challenge</h2>
 
-<p align="justify">At the end of every month, Daniel, the CFO of Northstar Distribution, asked a simple question: <i>how did each branch do?</i> It took his finance team <b>five working days</b> to answer it.</p>
+<p align="justify"><b>Northstar Distribution Ltd</b> is a wholesale distributor with 220 employees, a head office and three branches in Lagos, Ibadan and Abuja. It buys goods in bulk from manufacturers and supplies them to supermarkets and retail shops.</p>
 
-<p align="justify">Northstar buys goods in bulk from food and household brands and sells them on to supermarkets and shops, from a head office and three branches in Lagos, Ibadan and Abuja. Each branch kept its figures in its own spreadsheet and emailed them in. Head office retyped every number into an old desktop system, then ticked off each bank statement line by hand. By the time the report was ready, the month was a week old and the decisions it should have informed had already been made.</p>
+<p align="justify">Northstar ran its finances on an old desktop system and spreadsheets. Each branch sent its figures to head office, where the finance team re-entered them by hand and checked every bank statement line by line. Producing the monthly management report took <b>five working days</b>, so managers got their numbers late, and manual copying led to errors.</p>
 
-<p align="justify">So Northstar bought <b>LedgerFlow</b>, a cloud accounting platform, to bring every branch into one system and get the report down to <b>two days</b>.</p>
-
+<p align="justify">Northstar subscribed to <b>LedgerFlow</b>, a cloud accounting platform, to bring all its branches into one system, automate bank checks, and cut the monthly report from <b>five working days to two</b>.</p>
 <h2>Bought, but not ready</h2>
 
 <p align="justify">I was assigned as Northstar's Customer Success Manager three weeks after the contract was signed. Nothing had moved. The old records were still in the old system, no bank account was connected, the finance team hadn't agreed how their accounts should be organised, and only 8 of the 35 people with a licence had ever logged in.</p>
