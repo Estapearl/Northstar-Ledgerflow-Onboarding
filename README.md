@@ -18,9 +18,7 @@
 <h2>The Customer and the Challenge</h2>
 
 <p align="justify"><b>Northstar Distribution Ltd</b> is a wholesale distributor with 220 employees, a head office and three branches in Lagos, Ibadan and Abuja. It buys goods in bulk from manufacturers and supplies them to supermarkets and retail shops.</p>
-
 <p align="justify">Northstar ran its finances on an old desktop system and spreadsheets. Each branch sent its figures to head office, where the finance team re-entered them by hand and checked every bank statement line by line. Producing the monthly management report took <b>five working days</b>, so managers got their numbers late, and manual copying led to errors.</p>
-
 <p align="justify">Northstar subscribed to <b>LedgerFlow</b>, a cloud accounting platform, to bring all its branches into one system, automate bank checks, and cut the monthly report from <b>five working days to two</b>.</p>
 <h2>Bought, but not ready</h2>
 
