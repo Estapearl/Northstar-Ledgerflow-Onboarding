@@ -54,6 +54,10 @@
 
 <p align="justify">Northstar completed its first month-end close in LedgerFlow exactly as planned, with every bank account reconciled and the monthly management report produced in <b>two working days instead of five</b>. All four locations now work in one system, most bank transactions are matched automatically, and the finance team spends month-end reviewing figures instead of re-entering them. The time from the start of onboarding to this first result, known as <b>time to first value</b>, was 40 days, in line with the plan. See the <a href="Northstar_Time_to_First_Value.pdf">time to first value deck</a> and the <a href="Northstar_Onboarding_Completion_Report.pdf">completion report</a> for the full results, handover and 90-day plan.</p>
 
+<h2>Skills Demonstrated</h2>
+
+<p align="justify"><b>Customer Onboarding</b> · <b>Success Planning</b> · <b>Stakeholder Management</b> · <b>Time to Value</b> · <b>Data Migration</b> · <b>User Adoption and Training</b></p>
+
 <h2>Lessons Learned</h2>
 
 <p align="justify">Onboarding began three weeks after the contract was signed, which added to the customer's total wait for value, so in future I would start within a week of signature. I would also include recurring bills, such as rent, in the first round of testing, and confirm that every licence is needed before the contract is signed, as one licence went unused. The key lesson is that <b>onboarding is complete when the customer achieves the result they paid for, not when the software is switched on.</b></p>
